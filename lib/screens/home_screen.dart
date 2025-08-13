@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pratica_nav_aula04/screens/a_screen.dart';
+import 'package:pratica_nav_aula04/screens/task.dart';
+import 'package:pratica_nav_aula04/components/custom_app_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   final bool isDarkMode;
@@ -19,21 +21,13 @@ class _HomeScreen extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Página navegação'),
-        actions: [
-          Row(
-            children: [
-              const Icon(Icons.light_mode),
-              Switch(
-                value: widget.isDarkMode,
-                onChanged: widget.onThemeChanged,
-              ),
-              const Icon(Icons.dark_mode),
-            ],
-          ),
-        ],
+
+      appBar: CustomAppBar(
+        title: 'Home App',
+        isDarkMode: widget.isDarkMode,
+        onThemeChanged: widget.onThemeChanged
       ),
+      
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -71,11 +65,11 @@ class _HomeScreen extends State<HomeScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => AScreen(
+                        builder: (context) => Task(
                           isDarkMode: widget.isDarkMode,
                           onThemeChanged: widget.onThemeChanged,
                         ),
-                      ),
+                      )
                     );
                   },
                   child: Row(

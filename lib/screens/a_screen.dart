@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pratica_nav_aula04/screens/b_screen.dart';
+import 'package:pratica_nav_aula04/components/custom_app_bar.dart';
 
 class AScreen extends StatefulWidget {
 
@@ -34,22 +35,12 @@ class _AScreenState extends State<AScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Tela A'),
-
-        actions: [
-          Row(
-            children: [
-              const Icon(Icons.light_mode),
-              Switch(
-                value: widget.isDarkMode,
-                onChanged: widget.onThemeChanged,
-              ),
-              const Icon(Icons.dark_mode),
-            ],
-          ),
-        ],        
+      appBar: CustomAppBar(
+        title: 'Tela A',
+        isDarkMode: widget.isDarkMode,
+        onThemeChanged: widget.onThemeChanged
       ),
+
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
